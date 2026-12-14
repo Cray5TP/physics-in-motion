@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:640px;padding:56px 64px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+h1{font:800 56px/1.04 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--haiku),var(--opus));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 20px/1.45 Inter;color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;max-width:560px}
+.chip{padding:8px 12px;font-size:14px}
+.stat{padding:0;position:relative;overflow:hidden}
+.stat img{display:block;width:100%;height:268px;object-fit:cover}
+.badge{position:absolute;top:16px;right:16px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+.rows{padding:18px 26px 20px;display:grid;gap:12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;font:500 15px 'JetBrains Mono';color:var(--text-secondary)}
+.row b{color:var(--text-primary);font-weight:700;font-size:20px}
+.row b.g{color:var(--haiku)} .row b.r{color:var(--sonnet)}
+.note{font:400 12.5px 'JetBrains Mono';color:var(--text-tertiary);padding:0 26px 18px}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">physics-in-motion · simulated, then compared with the textbook</div>
+  <h1>Six physics films.<br><em>Every one checked.</em></h1>
+  <p class="sub">Black-hole lensing, a wind tunnel, a superfluid bucket, orbits, chaos and quantum tunnelling. Each has a <span class="mono" style="color:var(--text-primary)">--check</span> against a closed form, wrapped in pytest.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:var(--opus)"></span>black hole</span>
+    <span class="chip"><span class="dot" style="background:var(--haiku)"></span>orbits</span>
+    <span class="chip"><span class="dot" style="background:var(--sonnet)"></span>double pendulum</span>
+    <span class="chip"><span class="dot" style="background:var(--fable)"></span>tunnelling</span>
+    <span class="chip"><span class="dot" style="background:var(--text-secondary)"></span>LBM tunnel</span>
+    <span class="chip"><span class="dot" style="background:var(--text-secondary)"></span>superfluid</span>
+  </div>
+</div>
+<div class="card stat">
+  <span class="badge">MEASURED</span>
+  <img src="_hero_bh.png">
+  <div class="rows">
+    <div class="row"><span>shadow edge vs 3&radic;3 M</span><b class="g">@@SHADOW@@ off</b></div>
+    <div class="row"><span>leapfrog vs Euler energy error</span><b><span class="g">@@LEAP@@</span> vs <span class="r">@@EULER@@</span></b></div>
+    <div class="row"><span>black hole frame, 720p, CPU</span><b>@@SPF@@ s</b></div>
+  </div>
+  <div class="note">Reproduce: python -m pytest -q tests</div>
+</div>
+</div></body></html>

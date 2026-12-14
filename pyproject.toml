@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "physics-in-motion"
+version = "0.1.0"
+description = "Seven physics simulations that double as short films, each checked against closed-form values"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["numpy>=2.0", "scipy", "opencv-python>=4.5", "pillow"]
+
+[project.optional-dependencies]
+torch = ["torch"]          # only lbm_tunnel and gpe_bucket
+dev = ["pytest", "matplotlib"]
+
+[tool.setuptools]
+packages = ["physics_in_motion"]

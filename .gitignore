@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+*.egg-info/
+out/
+tmp/
+*.mp4
+*.hdr
+*.exr

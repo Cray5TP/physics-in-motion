@@ -1,0 +1,149 @@
+{
+ "lens": {
+  "shadow_b_c": 5.196162806331587,
+  "shadow_b_c_theory": 5.196152422706632,
+  "shadow_rel_err": 1.998329554275813e-06,
+  "peri_rel_err": 1.1920928955078125e-07,
+  "peri_r": 3.024867296218872,
+  "deflection_b50_rel_err": 2.9548603682538754e-05,
+  "deflection_b200_rel_err": 1.1279614153814066e-07,
+  "flat_line_err": 1.2645693395207935e-07,
+  "g_face_err": 0.0,
+  "stmap_m0_deg": 1.7075472925031877e-06,
+  "seconds": 0.4357257000010577
+ },
+ "machine": {
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "python": "3.12.8",
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cpu",
+  "os": "Windows-11-10.0.26300-SP0",
+  "date": "2026-12-14"
+ },
+ "orbit": {
+  "period": 6.283584312684006,
+  "period_theory": 6.283185307179586,
+  "period_rel_err": 6.350369834939862e-05,
+  "leapfrog_max_dE": 4.191135428710522e-05,
+  "leapfrog_first_orbit_max_dE": 4.191135351794271e-05,
+  "leapfrog_max_dL": 6.8833827526759706e-15,
+  "euler_dE_per_orbit": [
+   0.06449253695979926,
+   0.15341945001505936,
+   0.2351626650919555,
+   0.30471160348984283,
+   0.30822583864767084,
+   0.37126932857949274
+  ],
+  "seconds": 0.10032530000171391,
+  "euler_final_dE_spo1600": 0.37126932857949274,
+  "leapfrog_max_dE_spo1600": 4.191135428710522e-05,
+  "euler_final_dE_spo6400": 0.1397934380529729,
+  "leapfrog_max_dE_spo6400": 2.6193574955701836e-06,
+  "euler_final_dE_spo25600": 0.038220815036617325,
+  "leapfrog_max_dE_spo25600": 1.637095063955484e-07
+ },
+ "pendulum": {
+  "period_slow_s": 2.62107482044256,
+  "period_slow_theory_s": 2.621052430089015,
+  "period_slow_rel_err": 8.542505021358338e-06,
+  "period_fast_s": 1.0858766854365143,
+  "period_fast_theory_s": 1.0856754642338284,
+  "period_fast_rel_err": 0.00018534194546604432,
+  "energy_max_rel_drift": 3.880469279238241e-10,
+  "dt_halved_sep_rel_err": 3.931712086302815e-06,
+  "lyapunov_per_s": 1.4080754124524133,
+  "split_time_s": 6.6000000000000005,
+  "seconds": 14.607602799998858
+ },
+ "tunneling": {
+  "nx512": {
+   "nx": 512,
+   "dt": 0.02,
+   "T_theory_packet": 0.207185658441011,
+   "T_theory_plane_wave": 0.19961668980470515,
+   "norm_max_dev": 0.00020015239715576172,
+   "T_sim": 0.19779352843761444,
+   "T_abs_err": 0.00939213000339656,
+   "spread_rel_err": 6.060337865365639e-05,
+   "seconds": 1.500701000000845
+  },
+  "nx1024": {
+   "nx": 1024,
+   "dt": 0.01,
+   "T_theory_packet": 0.207185658441011,
+   "T_theory_plane_wave": 0.19961668980470515,
+   "norm_max_dev": 0.00048428773880004883,
+   "T_sim": 0.20491310954093933,
+   "T_abs_err": 0.002272548900071669,
+   "spread_rel_err": 5.920941172710137e-05,
+   "seconds": 24.491191700002673
+  }
+ },
+ "frames": {
+  "size": [
+   1280,
+   720
+  ],
+  "blackhole_film": 2.3585787000010896,
+  "blackhole_lens_full_mass": 2.7929581999997026,
+  "blackhole_lens_ramp_frame_with_table_bake": 2.358960300000035,
+  "orbit_integrators": 0.07053959999757353,
+  "double_pendulum": 0.8834537000002456,
+  "double_pendulum_bake_seconds": 6.258345300000656,
+  "tunneling_bake_600_frames_seconds_nx1024": 15.834654199999932,
+  "tunneling": 0.4912779000005685
+ },
+ "lbm": {
+  "r": 12,
+  "grid": [
+   768,
+   192
+  ],
+  "device": "cpu",
+  "crossings": 4,
+  "period_steps": 2766.6596650687534,
+  "strouhal": 0.1734944149655905,
+  "strouhal_literature": 0.164,
+  "blockage": 0.125,
+  "steps": 26654,
+  "seconds": 77.155841900003,
+  "full_grid_seconds_per_frame_720p_equiv": 0.7070514000006369,
+  "full_grid": [
+   1280,
+   320
+  ]
+ },
+ "gpe": {
+  "n": 192,
+  "device": "cpu",
+  "rigid_rotation_ratio": 0.9980965835331862,
+  "mu": 21.71446990966797,
+  "mu_hard_wall": 19.89436788648692,
+  "mu_hard_wall_rel_diff": 0.09148830631695204,
+  "mu_vs_g_rho_core": -4.225969314575195e-05,
+  "density_flatness": 3.605546953622252e-05,
+  "imprinted_circulation": [
+   1.0000005960464478,
+   1.0000001192092896,
+   0.9999997615814209
+  ],
+  "imprinted_winding_sum": 1,
+  "seconds": 6.489525099997991,
+  "ms_per_step_n256": 3.289996000021347,
+  "ms_per_step_n512": 6.55661600001622
+ },
+ "lattice": {
+  "vortices_pos": 15,
+  "vortices_neg": 0,
+  "nn_distance": 2.2362096309661865,
+  "nn_theory": 2.458861094242765,
+  "nn_ratio": 0.9094493528740197,
+  "inner_vortices": 15,
+  "n": 256,
+  "dt": 0.004,
+  "t_end": 140.0,
+  "seconds": 116.75684700000056,
+  "device": "cpu"
+ }
+}

@@ -1,0 +1,6 @@
+numpy>=2.0
+scipy
+opencv-python>=4.5
+pillow
+# optional, only for lbm_tunnel.py and gpe_bucket.py:
+# torch
