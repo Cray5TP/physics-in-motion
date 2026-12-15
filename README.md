@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="Four of the films: black hole, Euler vs leapfrog orbits, 200 double pendulums, a wave packet hitting a wall; all simulated" width="70%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: Euler after 6 orbits, the orbit has unwound and the energy error is +37%. Right: leapfrog with the same planet and the same time step, still on the true ellipse with an energy error of 4e-5. Both come from `physics_in_motion.orbit_integrators`; made with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 Pretty physics demos are easy to get wrong without noticing: a light path that bends slightly too much, an integrator that quietly gains energy, a wave packet that leaks probability. Here every film is backed by a number you can reproduce. Each module bakes the physics first (fixed step, fixed seed), compares it with a known answer, and only then draws frames, so the same input gives the same film.
