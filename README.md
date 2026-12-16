@@ -25,6 +25,32 @@
 
 <p align="center"><img src="assets/demo.gif" alt="Four of the films: black hole, Euler vs leapfrog orbits, 200 double pendulums, a wave packet hitting a wall; all simulated" width="70%"></p>
 
+## 🙋 New here?
+
+Physics videos can look beautiful and still be wrong: a planet that slowly gains speed because of a rounding habit, light that bends slightly too much around a black hole. `physics-in-motion` makes six short simulated films (a black hole bending light, planets in orbit, a double pendulum, a quantum particle passing through a wall, air flowing around a cylinder, and a spinning bucket of superfluid) and proves each one against a known textbook answer, so the pictures are not just pretty. It is for students, teachers and science video makers who want simulations they can trust and reproduce. The headline "2e-6" means the black hole's shadow size comes out within two millionths of the value you can calculate by hand (3√3 M). A smaller number means closer to the textbook answer.
+
+### 📖 Words used here
+
+- **Simulation / bake**: the computer calculates how things move step by step; "baking" means doing the whole calculation first and saving it, then drawing the pictures from it.
+- **Closed-form value / reference**: an exact answer from a formula, used as the "right answer" to compare with the simulation.
+- **`--check`**: a command option that runs the comparison with the right answer and prints the error.
+- **Relative error / 2e-6**: how far off the result is, as a fraction of the right answer. 2e-6 means 0.000002, or 0.0002%.
+- **Black hole shadow / photon sphere / `3√3 M`**: the dark circle you see where light cannot escape; its size is known exactly as 3√3 times the black hole's mass M (in natural units).
+- **Schwarzschild / ray bending / impact parameter (b)**: the simplest black hole, how it bends light rays, and how far off-centre a ray passes.
+- **RK4 (Runge-Kutta)**: a very accurate step-by-step method to calculate motion.
+- **Euler / leapfrog (integrator)**: two step-by-step methods. Euler is simple but slowly adds energy; leapfrog is just as cheap and keeps energy steady. This is the "before and after" picture.
+- **Kepler orbit / perihelion / energy error**: the elliptical path of a planet; the closest point to the sun; how much the total energy drifts, which should stay at zero.
+- **Double pendulum / butterfly effect / mode**: two pendulums joined end to end; tiny differences growing into big ones; a basic way the system swings.
+- **Quantum tunnelling / wave packet / Schrödinger equation**: a quantum particle can pass through a thin barrier; the particle is drawn as a small wave; the equation that describes it.
+- **FFT / split-step / absorber**: a fast maths tool used to advance the wave; the method of alternating two steps; a soft edge that swallows waves so they do not bounce back.
+- **Lattice Boltzmann (LBM, D2Q9, BGK) / Kármán street / Strouhal number / Reynolds number (Re)**: a way of simulating air or water flow on a grid; the pattern of swirls behind a cylinder; a number for how fast they shed; a number for how smooth or turbulent the flow is.
+- **Superfluid / Gross-Pitaevskii / vortex / circulation / Thomas-Fermi**: a fluid with no friction; the equation for it; a tiny whirlpool; how much it spins around a loop; a known form of its stable state.
+- **Newton's bucket**: the old thought experiment of water in a spinning bucket.
+- **Bloom / ACES tone map / film grain / HDRI / equirectangular**: glow around bright spots, a movie-style way of mapping brightness to a screen, fake film noise, a 360-degree photo used as a background, and the flat layout of such a photo.
+- **NumPy / PyTorch / CPU / GPU / process**: Python libraries for numbers and for machine learning; the normal processor and the graphics processor; one running program.
+- **ffmpeg / mp4**: a free tool that writes video files, and the common video format.
+- **pytest**: a tool that runs the automatic checks.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -108,6 +134,8 @@ What the numbers say, without spin:
 - **Tunnelling accuracy is grid-limited.** The transmission error falls from 0.0094 (512 wide) to 0.0023 (1024 wide). I did not run the default 2048 grid here.
 - **The Strouhal check is loose on purpose.** 0.173 is 5.8% above the unbounded literature value; the channel blockage explains the direction, but I did not separate that effect from lattice error (R = 12 gives 0.173; a smaller R = 6 run gave 0.172 and is not stored in results.json).
 - **The vortex lattice needs help to form.** With a perfectly smooth wall no vortices appear in 140 time units; the code adds small wall bumps and light thermal noise, and the result (15 vortices, ratio 0.91) is inside the 0.85 to 1.15 band the check allows.
+
+**How to read the numbers.** Every "Difference" in the table is how far the simulation is from the textbook answer, and smaller is better. Values like 1e-6 to 1e-4 (a millionth to a ten-thousandth) mean "matches", while a value like +37% for Euler means "visibly wrong". The Strouhal check is deliberately loose, so its +5.8% is acceptable. Seconds per frame: lower is faster, and the several-second frames here mean a film takes minutes to hours on one CPU, not real time. Ratios (0.91 for the vortex lattice) are good when close to 1.
 
 Measured on one PC: AMD Ryzen (Family 25 Model 97, 32 threads), Python 3.12.8, NumPy 2.4.6, OpenCV 5.1.0, PyTorch 2.15.0 (CPU build), Windows 11, 2026-12-14. Frame times are single process, best of 3, setup (table or physics bake) excluded: bakes take 6.3 s (pendulum, 24 s of physics) and 15.8 s (tunnelling, 600 frames at grid 1024); the whole lensing check takes 0.4 s.
 
