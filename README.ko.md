@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="물리 영상 여섯 편, 전부 검증. 블랙홀 그림자 가장자리 오차 2e-6 (실측)" width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="물리 영상 여섯 편, 전부 검증. 블랙홀 그림자 가장자리 오차 2e-6 (실측)" width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,13 +21,13 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="모든 검사의 닫힌 식 대비 상대 오차 (로그 눈금)" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="모든 검사의 닫힌 식 대비 상대 오차 (로그 눈금)" width="100%"></p>
 
 <p align="center"><img src="assets/demo.gif" alt="네 편의 영상: 블랙홀, 오일러 대 리프프로그 궤도, 이중 진자 200개, 벽에 부딪히는 파동 묶음. 전부 시뮬레이션" width="70%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="적용 전과 후 비교" width="100%"></p>
 
 왼쪽은 6바퀴를 돈 뒤 오일러 방식으로, 궤도가 풀려 나가고 에너지 오차가 +37%예요. 오른쪽은 같은 행성과 같은 시간 간격의 립프로그 방식으로, 참 타원 위에 남고 에너지 오차는 4e-5예요. 둘 다 `physics_in_motion.orbit_integrators`로 계산했고 `python analysis/before_after.py`로 만들었어요.
 
@@ -94,11 +94,11 @@ python examples/quickstart.py                                                   
 | 소용돌이 격자 15개, 최근접 거리 | 2.24 | 2.46 (파인만 밀도의 삼각 격자) | 비 0.91 |
 
 <table><tr>
-<td width="50%"><img src="assets/energy.png" alt="그림 1 에너지 오차 오일러 vs 리프프로그"><br><sub><b>그림 1</b> 오일러는 근일점마다 에너지를 얻어요(6바퀴 뒤 +37%). 같은 걸음의 리프프로그는 ±0.004% 안에 머물러요. 시뮬레이션.</sub></td>
-<td width="50%"><img src="assets/convergence.png" alt="그림 2 걸음 크기에 따른 수렴"><br><sub><b>그림 2</b> 걸음을 16배 줄이면 리프프로그 오차는 256배 줄어요(4.2e-5에서 1.6e-7). 오일러는 0.37에서 0.038이에요. 시뮬레이션.</sub></td>
+<td width="50%"><img src="assets/energy.ko.png" alt="그림 1 에너지 오차 오일러 vs 리프프로그"><br><sub><b>그림 1</b> 오일러는 근일점마다 에너지를 얻어요(6바퀴 뒤 +37%). 같은 걸음의 리프프로그는 ±0.004% 안에 머물러요. 시뮬레이션.</sub></td>
+<td width="50%"><img src="assets/convergence.ko.png" alt="그림 2 걸음 크기에 따른 수렴"><br><sub><b>그림 2</b> 걸음을 16배 줄이면 리프프로그 오차는 256배 줄어요(4.2e-5에서 1.6e-7). 오일러는 0.37에서 0.038이에요. 시뮬레이션.</sub></td>
 </tr><tr>
-<td><img src="assets/pendulum.png" alt="그림 3 나비 효과"><br><sub><b>그림 3</b> 양 끝 진자 사이 간격(t = 0에서 2e-6 rad)이 e<sup>1.41 t</sup>로, 초당 약 4.1배씩 커지다가 t = 10초 근처에서 포화해요. 시뮬레이션.</sub></td>
-<td><img src="assets/fps.png" alt="그림 4 프레임당 초"><br><sub><b>그림 4</b> 이 CPU에서 프레임당 걸리는 초(16:9 영상은 1280x720, LBM 패널은 1280x320). 초유체 막대는 유도값이에요: 6.6ms짜리 233걸음이고, 프레임 전체를 재 것은 아니에요.</sub></td>
+<td><img src="assets/pendulum.ko.png" alt="그림 3 나비 효과"><br><sub><b>그림 3</b> 양 끝 진자 사이 간격(t = 0에서 2e-6 rad)이 e<sup>1.41 t</sup>로, 초당 약 4.1배씩 커지다가 t = 10초 근처에서 포화해요. 시뮬레이션.</sub></td>
+<td><img src="assets/fps.ko.png" alt="그림 4 프레임당 초"><br><sub><b>그림 4</b> 이 CPU에서 프레임당 걸리는 초(16:9 영상은 1280x720, LBM 패널은 1280x320). 초유체 막대는 유도값이에요: 6.6ms짜리 233걸음이고, 프레임 전체를 재 것은 아니에요.</sub></td>
 </tr></table>
 
 숫자가 말하는 것, 꾸밈없이:
