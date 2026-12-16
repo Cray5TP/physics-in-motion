@@ -12,13 +12,22 @@ from physics_in_motion import orbit_integrators as oi
 
 KO = "--ko" in sys.argv   # python analysis/before_after.py --ko -> writes before-after.ko.png only
 T = lambda en, ko: ko if KO else en
-KO_FONT = "C:/Windows/Fonts/malgun.ttf"   # any Korean TTF; pass its path in env KO_FONT to override
+KO_FONT = "C:/Windows/Fonts/NotoSansKR-VF.ttf"   # any Korean TTF; pass its path in env KO_FONT to override
+
+
+def _ko(size, path=None, bold=False):
+    f = ImageFont.truetype(path or os.environ.get("KO_FONT", KO_FONT), size)
+    try:  # 가변 글꼴은 기본이 Thin이라 굵기를 지정한다
+        f.set_variation_by_name("Bold" if bold else "Medium" if size >= 24 else "Regular")
+    except (OSError, AttributeError):
+        pass  # 가변 글꼴이 아님
+    return f
 
 
 def compose(before, after, cap_b, cap_a, out, W=1600, pad=30):
     """Two labelled panels (Before / After) with a wrapped caption under each, dark background."""
     pw = (W - 3 * pad) // 2
-    f = (lambda s: ImageFont.truetype(os.environ.get("KO_FONT", KO_FONT), s)) if KO else (lambda s: ImageFont.load_default(s))
+    f = (lambda s: _ko(s)) if KO else (lambda s: ImageFont.load_default(s))
     def wrap(t, font):
         lines, cur = [], ""
         for w in t.split():
